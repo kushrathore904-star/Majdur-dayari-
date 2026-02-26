@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1a73e8">
+<title>हाजिरी रजिस्टर PRO</title>
+<script>
+const mData={name:"हाजिरी रजिस्टर PRO",short_name:"हाजिरी PRO",start_url:".",display:"standalone",background_color:"#f0f2f5",theme_color:"#1a73e8",icons:[{src:"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231a73e8'/><text y='.9em' font-size='80' x='10'>%F0%9F%91%B7</text></svg>",sizes:"192x192",type:"image/svg+xml"}]};
+const mBlob=new Blob([JSON.stringify(mData)],{type:'application/json'});
+document.write('<link rel="manifest" href="'+URL.createObjectURL(mBlob)+'">');
+</script>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+body{font-family:sans-serif;background:#f0f2f5;margin:0;padding:10px;padding-bottom:40px;}
+.container{max-width:550px;margin:auto;}
+h2{text-align:center;color:#1a73e8;margin-bottom:5px;}
+.sub-text{text-align:center;font-size:12px;color:#666;margin-bottom:15px;}
+#installBanner{display:none;background:linear-gradient(135deg,#1a73e8,#0d47a1);color:white;padding:12px 15px;border-radius:12px;margin-bottom:12px;align-items:center;gap:10px;box-shadow:0 4px 12px rgba(26,115,232,0.4);}
+#installBanner span{flex:1;font-size:13px;font-weight:bold;}
+#installBtn{background:white;color:#1a73e8;border:none;padding:8px 14px;border-radius:8px;font-weight:bold;cursor:pointer;}
+#dismissBtn{background:transparent;color:white;border:1px solid rgba(255,255,255,0.5);padding:8px 10px;border-radius:8px;cursor:pointer;font-size:12px;}
+#iosHint{display:none;background:#fff3cd;border:1px solid #ffc107;color:#856404;padding:12px;border-radius:10px;margin-bottom:12px;font-size:13px;line-height:1.7;text-align:center;}
+#iosHint b{display:block;font-size:15px;margin-bottom:5px;}
+#iosHint button{background:#ffc107;border:none;padding:6px 16px;border-radius:6px;margin-top:8px;cursor:pointer;font-weight:bold;}
+.date-section{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;background:#fff;padding:12px;border-radius:10px;margin-bottom:10px;box-shadow:0 2px 5px rgba(0,0,0,0.1);}
+select{padding:10px 4px;border-radius:6px;border:1px solid #ccc;width:100%;font-weight:bold;font-size:14px;}
+.report-btn{width:100%;padding:12px;background:#1a73e8;color:white;border:none;border-radius:10px;font-weight:bold;margin-bottom:10px;cursor:pointer;font-size:15px;}
+.daily-btn{width:100%;padding:12px;background:#ff6f00;color:white;border:none;border-radius:10px;font-weight:bold;margin-bottom:10px;cursor:pointer;font-size:15px;}
+.save-btn{padding:12px;background:#2e7d32;color:white;border:none;border-radius:10px;font-weight:bold;cursor:pointer;font-size:14px;}
+.load-btn{padding:12px;background:#6a1b9a;color:white;border-radius:10px;font-weight:bold;cursor:pointer;font-size:14px;text-align:center;display:block;}
+.add-box{background:#fff;padding:12px;border-radius:10px;display:flex;flex-direction:column;gap:8px;margin-bottom:15px;box-shadow:0 2px 5px rgba(0,0,0,0.1);}
+.add-row{display:flex;gap:5px;}
+.add-row input{flex:1;padding:10px;border:1px solid #ddd;border-radius:5px;font-size:15px;}
+.add-btn{padding:12px;background:#28a745;color:#fff;border:none;border-radius:5px;font-weight:bold;cursor:pointer;font-size:15px;}
+.worker-card{background:#fff;border-radius:12px;margin-bottom:10px;box-shadow:0 3px 8px rgba(0,0,0,0.1);border-left:5px solid #1a73e8;overflow:hidden;}
+.worker-header{display:flex;align-items:center;padding:14px 15px;cursor:pointer;gap:10px;user-select:none;}
+.worker-header-name{font-size:17px;font-weight:bold;color:#222;flex:1;}
+.worker-header-badge{font-size:11px;background:#e3f2fd;color:#1565c0;padding:3px 8px;border-radius:20px;white-space:nowrap;}
+.worker-header-badge.new24{background:#fff3e0;color:#e65100;}
+.worker-header-arrow{font-size:12px;color:#999;transition:transform 0.2s;}
+.worker-header-arrow.open{transform:rotate(180deg);}
+.worker-body{display:none;padding:0 15px 15px;}
+.worker-body.open{display:block;}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;}
+.stat-box{padding:10px 8px;border-radius:8px;font-size:12px;text-align:center;}
+.stat-box b{display:block;font-size:18px;margin-top:2px;}
+.stat-box.hajari{background:#e8f5e9;border:1px solid #a5d6a7;color:#2e7d32;}
+.stat-box.bane{background:#e3f2fd;border:1px solid #90caf9;color:#1565c0;}
+.stat-box.diye{background:#fff3e0;border:1px solid #ffcc80;color:#e65100;}
+.stat-box.baki{background:#fce4ec;border:1px solid #f48fb1;color:#c62828;}
+.stat-box.baki.positive{background:#e8f5e9;border:1px solid #a5d6a7;color:#2e7d32;}
+.grid-days{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;}
+.day-item{border:1px solid #ddd;padding:8px;border-radius:8px;text-align:center;background:#fff;}
+.att-btn{width:100%;padding:10px 8px;border:1px solid #ccc;border-radius:6px;font-weight:bold;cursor:pointer;font-size:14px;}
+.att-btn.p{background:#4caf50;color:white;border-color:#4caf50;}
+.att-btn.a{background:#f44336;color:white;border-color:#f44336;}
+.att-btn:disabled,.cash-input:disabled{opacity:0.5;background:#eee!important;cursor:not-allowed;}
+.cash-input{width:90%;margin-top:8px;padding:6px;border:1px solid #1a73e8;border-radius:4px;text-align:center;font-size:14px;}
+.lock-range-btn{width:100%;background:#d32f2f;color:white;border:none;padding:12px;border-radius:8px;font-weight:bold;margin-top:15px;cursor:pointer;}
+.del-month-btn{width:100%;background:#6c757d;color:white;border:none;padding:10px;border-radius:8px;font-size:13px;margin-top:10px;cursor:pointer;}
+.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);z-index:1000;overflow-y:auto;}
+.modal-content{background:white;margin:6% auto;padding:20px;border-radius:15px;width:90%;max-width:440px;}
+summary{cursor:pointer;color:#1a73e8;font-weight:bold;padding:10px 0;outline:none;}
+</style>
+</head>
+<body>
+<div class="container">
+  <h2>👷 हाजिरी रजिस्टर PRO</h2>
+  <div class="sub-text">स्मार्ट अपडेट सिस्टम सक्रिय है</div>
+
+  <div id="installBanner">
+    <span>📲 इस App को Install करें!</span>
+    <button id="installBtn" onclick="installApp()">Install करें</button>
+    <button id="dismissBtn" onclick="document.getElementById('installBanner').style.display='none'">✕</button>
+  </div>
+  <div id="iosHint">
+    <b>📲 iPhone पर Install करें</b>
+    Safari → Share बटन (⬆️) → "Add to Home Screen"
+    <br><button onclick="document.getElementById('iosHint').style.display='none'">ठीक है ✓</button>
+  </div>
+
+  <!-- Year | Date | Month -->
+  <div class="date-section">
+    <select id="yearSelect" onchange="changeDate()"></select>
+    <select id="dateSelect" onchange="changeDate()"></select>
+    <select id="monthSelect" onchange="changeDate()"></select>
+  </div>
+
+  <button class="report-btn" onclick="showMonthlyReport()">📊 इस महीने की रिपोर्ट</button>
+  <button class="daily-btn" onclick="showDailyData()">📅 Daily Data देखें</button>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:15px;">
+    <button class="save-btn" onclick="saveData()">💾 Data Save करें</button>
+    <label class="load-btn" for="loadFile">📂 Data Load करें</label>
+    <input type="file" id="loadFile" accept=".json" style="display:none" onchange="loadData(event)">
+  </div>
+
+  <!-- Tab + Rate buttons -->
+  <div style="display:flex;gap:8px;margin-bottom:15px;">
+    <div style="flex:1;background:#fff;border-radius:10px;padding:8px 6px;box-shadow:0 2px 5px rgba(0,0,0,0.1);text-align:center;">
+      <div id="tab-misty" class="att-btn p" onclick="setCategory('misty')" style="margin-bottom:6px;border-radius:6px;padding:6px 4px;cursor:pointer;">मिस्त्री</div>
+      <div style="display:flex;align-items:center;justify-content:center;gap:4px;">
+        <button onclick="changeRate('misty',-10)" style="width:28px;height:28px;font-size:18px;font-weight:bold;background:#f44336;color:#fff;border:none;border-radius:6px;cursor:pointer;line-height:1;">-</button>
+        <span id="rl-misty" style="font-size:15px;font-weight:bold;color:#1a73e8;min-width:38px;text-align:center;">800</span>
+        <button onclick="changeRate('misty',10)" style="width:28px;height:28px;font-size:18px;font-weight:bold;background:#4caf50;color:#fff;border:none;border-radius:6px;cursor:pointer;line-height:1;">+</button>
+      </div>
+    </div>
+    <div style="flex:1;background:#fff;border-radius:10px;padding:8px 6px;box-shadow:0 2px 5px rgba(0,0,0,0.1);text-align:center;">
+      <div id="tab-helper" class="att-btn a" onclick="setCategory('helper')" style="margin-bottom:6px;border-radius:6px;padding:6px 4px;cursor:pointer;background:#e0e0e0;color:#333;border-color:#ccc;">हेल्पर</div>
+      <div style="display:flex;align-items:center;justify-content:center;gap:4px;">
+        <button onclick="changeRate('helper',-10)" style="width:28px;height:28px;font-size:18px;font-weight:bold;background:#f44336;color:#fff;border:none;border-radius:6px;cursor:pointer;line-height:1;">-</button>
+        <span id="rl-helper" style="font-size:15px;font-weight:bold;color:#1a73e8;min-width:38px;text-align:center;">600</span>
+        <button onclick="changeRate('helper',10)" style="width:28px;height:28px;font-size:18px;font-weight:bold;background:#4caf50;color:#fff;border:none;border-radius:6px;cursor:pointer;line-height:1;">+</button>
+      </div>
+    </div>
+    <div style="flex:1;background:#fff;border-radius:10px;padding:8px 6px;box-shadow:0 2px 5px rgba(0,0,0,0.1);text-align:center;">
+      <div id="tab-kuli" class="att-btn a" onclick="setCategory('kuli')" style="margin-bottom:6px;border-radius:6px;padding:6px 4px;cursor:pointer;background:#e0e0e0;color:#333;border-color:#ccc;">कुली</div>
+      <div style="display:flex;align-items:center;justify-content:center;gap:4px;">
+        <button onclick="changeRate('kuli',-10)" style="width:28px;height:28px;font-size:18px;font-weight:bold;background:#f44336;color:#fff;border:none;border-radius:6px;cursor:pointer;line-height:1;">-</button>
+        <span id="rl-kuli" style="font-size:15px;font-weight:bold;color:#1a73e8;min-width:38px;text-align:center;">500</span>
+        <button onclick="changeRate('kuli',10)" style="width:28px;height:28px;font-size:18px;font-weight:bold;background:#4caf50;color:#fff;border:none;border-radius:6px;cursor:pointer;line-height:1;">+</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="add-box">
+    <div class="add-row">
+      <input type="text" id="nameInp" placeholder="बंदे का नाम">
+      <input type="number" id="phoneInp" placeholder="मोबाइल">
+    </div>
+    <button class="add-btn" onclick="addWorker()">+ नया बंदा जोड़ें</button>
+  </div>
+
+  <div id="displayArea"></div>
+</div>
+
+<!-- Monthly Report Modal -->
+<div id="reportModal" class="modal">
+  <div class="modal-content">
+    <h3 id="reportTitle" style="margin-top:0;"></h3>
+    <div id="reportData" style="line-height:1.8;"></div>
+    <button class="report-btn" style="margin-top:15px;" onclick="document.getElementById('reportModal').style.display='none'">बंद करें</button>
+  </div>
+</div>
+
+<!-- Daily Data Modal -->
+<div id="dailyModal" class="modal">
+  <div class="modal-content">
+    <h3 style="margin-top:0;color:#ff6f00;">📅 Daily Work Report</h3>
+    <div style="background:#fff8e1;border-radius:10px;padding:12px;margin-bottom:14px;border:1px solid #ffe082;">
+      <div style="font-size:13px;font-weight:bold;color:#e65100;margin-bottom:8px;">📆 तारीख चुनें:</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;">
+        <select id="dYear" onchange="filterDailyData()" style="padding:8px 4px;border-radius:6px;border:1px solid #ccc;font-size:13px;font-weight:bold;"></select>
+        <select id="dMonth" onchange="filterDailyData()" style="padding:8px 4px;border-radius:6px;border:1px solid #ccc;font-size:13px;font-weight:bold;"></select>
+        <select id="dDay" onchange="filterDailyData()" style="padding:8px 4px;border-radius:6px;border:1px solid #ccc;font-size:13px;font-weight:bold;"></select>
+      </div>
+    </div>
+    <div id="dailyModalContent"></div>
+    <button class="daily-btn" style="margin-top:15px;" onclick="document.getElementById('dailyModal').style.display='none'">बंद करें</button>
+  </div>
+</div>
+
+<script>
+// ── PWA Install ──────────────────────────────────────────────
+var deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', function(e){
+  e.preventDefault(); deferredPrompt = e;
+  document.getElementById('installBanner').style.display = 'flex';
+});
+function installApp(){
+  if(!deferredPrompt) return;
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.then(function(c){
+    if(c.outcome==='accepted') document.getElementById('installBanner').style.display='none';
+    deferredPrompt=null;
+  });
+}
+window.addEventListener('appinstalled', function(){
+  document.getElementById('installBanner').style.display='none';
+});
+var isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+var isStandalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone;
+if(isIOS&&!isStandalone) document.getElementById('iosHint').style.display='block';
+
+// ── Service Worker ───────────────────────────────────────────
+if('serviceWorker' in navigator){
+  var sw="const C='hajiri-v4';self.addEventListener('install',function(e){self.skipWaiting();});self.addEventListener('activate',function(e){e.waitUntil(clients.claim());});self.addEventListener('fetch',function(e){e.respondWith(caches.open(C).then(function(cache){return fetch(e.request).then(function(res){cache.put(e.request,res.clone());return res;}).catch(function(){return caches.match(e.request);});}));});";
+  navigator.serviceWorker.register(URL.createObjectURL(new Blob([sw],{type:'application/javascript'}))).catch(function(){});
+}
+
+// ── Data ─────────────────────────────────────────────────────
+var cat = 'misty';
+var catRates = JSON.parse(localStorage.getItem('catRates_V1'))||{misty:800,helper:600,kuli:500};
+var rate = catRates['misty'];
+var currentMonth = new Date().getMonth();
+var currentYear  = new Date().getFullYear();
+
+function loadDB(){
+  var v7=localStorage.getItem('laborDB_V7');
+  if(v7){ try{ return JSON.parse(v7); }catch(e){} }
+  var v6=localStorage.getItem('laborDB_V6_Fixed');
+  if(v6){ try{
+    var d=JSON.parse(v6);
+    Object.keys(d).forEach(function(k){
+      ['misty','helper','kuli'].forEach(function(c){ if(d[k][c]) d[k][c].forEach(function(w){ if(!w.addedOn) w.addedOn=0; }); });
+    });
+    localStorage.setItem('laborDB_V7',JSON.stringify(d)); return d;
+  }catch(e){} }
+  return {};
+}
+var db = loadDB();
+var dailyLogs = JSON.parse(localStorage.getItem('dailyLogs_V1'))||{};
+
+function save(){ localStorage.setItem('laborDB_V7',JSON.stringify(db)); }
+function saveDailyLogs(){ localStorage.setItem('dailyLogs_V1',JSON.stringify(dailyLogs)); }
+function getKey(){ return currentYear+'-'+currentMonth; }
+function ensureStructure(){ if(!db[getKey()]) db[getKey()]={misty:[],helper:[],kuli:[]}; }
+function getTodayKey(){
+  var d=new Date();
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+
+// ── Rate control ─────────────────────────────────────────────
+function changeRate(c, delta){
+  catRates[c] = Math.max(50, (catRates[c]||0)+delta);
+  localStorage.setItem('catRates_V1',JSON.stringify(catRates));
+  document.getElementById('rl-'+c).innerText = catRates[c];
+  if(c===cat){ rate=catRates[c]; render(); }
+}
+
+// ── Date selectors ───────────────────────────────────────────
+function populateDateDropdown(){
+  var dS=document.getElementById('dateSelect');
+  var totalDays=new Date(currentYear,currentMonth+1,0).getDate();
+  var today=new Date();
+  dS.innerHTML='';
+  var allOpt=document.createElement('option'); allOpt.value=0; allOpt.text='— तारीख —'; dS.appendChild(allOpt);
+  for(var d=1;d<=totalDays;d++){
+    var o=document.createElement('option'); o.value=d; o.text=d+' तारीख';
+    if(currentYear===today.getFullYear()&&currentMonth===today.getMonth()&&d===today.getDate()) o.selected=true;
+    dS.appendChild(o);
+  }
+}
+
+function initDateSelectors(){
+  var yS=document.getElementById('yearSelect'), mS=document.getElementById('monthSelect');
+  for(var y=2024;y<=2030;y++){
+    var o=document.createElement('option'); o.value=y; o.text=y;
+    if(y===currentYear) o.selected=true;
+    yS.appendChild(o);
+  }
+  var monthNames=["जनवरी","फरवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"];
+  monthNames.forEach(function(m,i){
+    var o=document.createElement('option'); o.value=i; o.text=m;
+    if(i===currentMonth) o.selected=true;
+    mS.appendChild(o);
+  });
+  populateDateDropdown();
+  // Update rate labels
+  ['misty','helper','kuli'].forEach(function(k){
+    document.getElementById('rl-'+k).innerText=catRates[k];
+  });
+}
+
+function changeDate(){
+  currentYear=parseInt(document.getElementById('yearSelect').value);
+  currentMonth=parseInt(document.getElementById('monthSelect').value);
+  populateDateDropdown();
+  render();
+}
+
+// ── Category ─────────────────────────────────────────────────
+function setCategory(c){
+  cat=c; rate=catRates[c]||0;
+  ['misty','helper','kuli'].forEach(function(k){
+    var el=document.getElementById('tab-'+k);
+    if(k===c){
+      el.className='att-btn p'; el.style.background=''; el.style.color=''; el.style.borderColor='';
+    } else {
+      el.className='att-btn'; el.style.background='#e0e0e0'; el.style.color='#333'; el.style.borderColor='#ccc';
+    }
+  });
+  render();
+}
+
+// ── Workers ──────────────────────────────────────────────────
+function addWorker(){
+  var n=document.getElementById('nameInp').value.trim(); if(!n) return;
+  ensureStructure();
+  db[getKey()][cat].push({name:n,monthLockedOn:null,addedOn:new Date().getTime(),att:Array(32).fill(false),cash:Array(32).fill(0),lastLockedDay:0,rate:catRates[cat]});
+  save(); render(); document.getElementById('nameInp').value='';
+}
+
+function calcWorker(w,r){
+  var pDays=w.att.filter(function(a){return a;}).length;
+  var banePaise=pDays*r, diyePaise=w.cash.reduce(function(a,b){return a+b;},0);
+  return {pDays:pDays,banePaise:banePaise,diyePaise:diyePaise,baki:banePaise-diyePaise};
+}
+
+function updateLiveStats(wIdx){
+  var w=db[getKey()][cat][wIdx];
+  var res=calcWorker(w, w.rate||catRates[cat]);
+  var card=document.querySelectorAll('.worker-card')[wIdx];
+  if(card){
+    card.querySelector('.p-count').innerText=res.pDays+' दिन';
+    card.querySelector('.bane-count').innerText='₹'+res.banePaise;
+    card.querySelector('.diye-count').innerText='₹'+res.diyePaise;
+    card.querySelector('.bal-count').innerText='₹'+res.baki;
+    var bb=card.querySelector('.stat-box.baki');
+    res.baki>=0?bb.classList.add('positive'):bb.classList.remove('positive');
+  }
+}
+
+function toggleAtt(wIdx,day,btn){
+  var w=db[getKey()][cat][wIdx]; if(day<=w.lastLockedDay) return;
+  w.att[day]=!w.att[day];
+  btn.innerText=w.att[day]?'P':'A'; btn.className=w.att[day]?'att-btn p':'att-btn a';
+  save(); updateLiveStats(wIdx);
+}
+
+function updateCash(wIdx,day,val){
+  var w=db[getKey()][cat][wIdx]; if(day<=w.lastLockedDay) return;
+  w.cash[day]=parseFloat(val)||0; save(); updateLiveStats(wIdx);
+}
+
+function lockRange(wIdx){
+  var w=db[getKey()][cat][wIdx], last=0;
+  for(var i=1;i<=31;i++) if(w.att[i]||w.cash[i]>0) last=i;
+  if(last>w.lastLockedDay && confirm('तारीख '+last+' तक लॉक करें?')){
+    w.monthLockedOn=new Date().getTime(); w.lastLockedDay=last; save(); render();
+  }
+}
+
+function deleteMonth(wIdx){
+  var w=db[getKey()][cat][wIdx];
+  var now=new Date().getTime();
+  if(w.addedOn && (now-w.addedOn)<86400000){
+    if(confirm('24 घंटे के अंदर add किया था। हटा दें?')){ db[getKey()][cat].splice(wIdx,1); save(); render(); }
+    return;
+  }
+  if(!w.monthLockedOn){
+    if(confirm('हटा दें?')){ db[getKey()][cat].splice(wIdx,1); save(); render(); }
+  } else {
+    var diff=Math.floor((now-w.monthLockedOn)/86400000);
+    if(diff<90) alert('🔒 सुरक्षा लॉक: '+(90-diff)+' दिन बाकी हैं।');
+    else if(confirm('90 दिन पूरे हो गए। मिटा दें?')){ db[getKey()][cat].splice(wIdx,1); save(); render(); }
+  }
+}
+
+function toggleWorkerBody(idx){
+  var body=document.getElementById('wbody-'+idx);
+  var arrow=document.getElementById('warrow-'+idx);
+  if(body.classList.contains('open')){ body.classList.remove('open'); arrow.classList.remove('open'); }
+  else { body.classList.add('open'); arrow.classList.add('open'); }
+}
+
+// ── Monthly Report ───────────────────────────────────────────
+function showMonthlyReport(){
+  ensureStructure(); var data=db[getKey()];
+  var t={mistyBane:0,helperBane:0,kuliBane:0,totalBane:0,totalDiye:0,totalBaki:0};
+  function calc(list,r,k){
+    list.forEach(function(w){
+      var res=calcWorker(w,r);
+      t[k]+=res.banePaise; t.totalBane+=res.banePaise; t.totalDiye+=res.diyePaise; t.totalBaki+=res.baki;
+    });
+  }
+  calc(data.misty,catRates.misty,'mistyBane',true);
+  calc(data.helper,catRates.helper,'helperBane');
+  calc(data.kuli,catRates.kuli,'kuliBane');
+  document.getElementById('reportTitle').innerText='📊 मासिक रिपोर्ट';
+  document.getElementById('reportData').innerHTML=
+    '<div style="background:#e3f2fd;padding:10px;border-radius:8px;margin-bottom:8px;">🧱 मिस्त्री: <b>'+data.misty.length+' बंदे</b> | बने: <b>₹'+t.mistyBane+'</b></div>'
+   +'<div style="background:#e8f5e9;padding:10px;border-radius:8px;margin-bottom:8px;">🪚 हेल्पर: <b>'+data.helper.length+' बंदे</b> | बने: <b>₹'+t.helperBane+'</b></div>'
+   +'<div style="background:#fff8e1;padding:10px;border-radius:8px;margin-bottom:16px;">🧳 कुली: <b>'+data.kuli.length+' बंदे</b> | बने: <b>₹'+t.kuliBane+'</b></div>'
+   +'<hr>'
+   +'<div style="background:#fff3e0;padding:10px;border-radius:8px;margin-bottom:8px;">👷 कुल: <b>'+(data.misty.length+data.helper.length+data.kuli.length)+' बंदे</b> | 💰 बने: <b>₹'+t.totalBane+'</b></div>'
+   +'<div style="background:#ffe0e0;padding:10px;border-radius:8px;margin-bottom:8px;">💸 दिए (Advance): <b>₹'+t.totalDiye+'</b></div>'
+   +'<div style="background:'+(t.totalBaki>=0?'#e8f5e9':'#fce4ec')+';padding:12px;border-radius:8px;font-size:16px;">✅ बाकी: <b>₹'+t.totalBaki+'</b></div>';
+  document.getElementById('reportModal').style.display='block';
+}
+
+// ── Daily Data ───────────────────────────────────────────────
+function buildDateMap(){
+  var dateMap={};
+  Object.keys(db).forEach(function(key){
+    var parts=key.split('-');
+    var yr=parseInt(parts[0]), mo=parseInt(parts[1]);
+    var d=db[key];
+    var totalDays=new Date(yr,mo+1,0).getDate();
+    for(var day=1;day<=totalDays;day++){
+      var mistyP=d.misty?d.misty.filter(function(w){return w.att&&w.att[day]===true;}):[]; 
+      var helperP=d.helper?d.helper.filter(function(w){return w.att&&w.att[day]===true;}):[]; 
+      var kuliP=d.kuli?d.kuli.filter(function(w){return w.att&&w.att[day]===true;}):[]; 
+      var mistyA=d.misty?d.misty.filter(function(w){return !w.att||!w.att[day];}):[]; 
+      var helperA=d.helper?d.helper.filter(function(w){return !w.att||!w.att[day];}):[]; 
+      var kuliA=d.kuli?d.kuli.filter(function(w){return !w.att||!w.att[day];}):[]; 
+      var dk=yr+'-'+String(mo+1).padStart(2,'0')+'-'+String(day).padStart(2,'0');
+      dateMap[dk]={mistyP:mistyP,helperP:helperP,kuliP:kuliP,mistyA:mistyA,helperA:helperA,kuliA:kuliA};
+    }
+  });
+  return dateMap;
+}
+
+function showDailyData(){
+  var dateMap=buildDateMap();
+  var allKeys=Object.keys(dateMap).sort().reverse();
+  var validKeys=allKeys.filter(function(k){
+    var d=dateMap[k];
+    return (d.mistyP.length+d.helperP.length+d.kuliP.length+d.mistyA.length+d.helperA.length+d.kuliA.length)>0;
+  });
+  var years=[...new Set(validKeys.map(function(k){return k.split('-')[0];}))].sort().reverse();
+  var monthNames=["जनवरी","फरवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"];
+
+  var yEl=document.getElementById('dYear');
+  yEl.innerHTML='<option value="all">सभी साल</option>';
+  years.forEach(function(y){ var o=document.createElement('option');o.value=y;o.text=y;yEl.appendChild(o); });
+
+  var mEl=document.getElementById('dMonth');
+  mEl.innerHTML='<option value="all">सभी महीने</option>';
+  monthNames.forEach(function(m,i){ var o=document.createElement('option');o.value=String(i+1).padStart(2,'0');o.text=m;mEl.appendChild(o); });
+
+  var dEl=document.getElementById('dDay');
+  dEl.innerHTML='<option value="all">सभी तारीख</option>';
+  for(var i=1;i<=31;i++){ var o=document.createElement('option');o.value=String(i).padStart(2,'0');o.text=i+' तारीख';dEl.appendChild(o); }
+
+  // Set today as default
+  var today=new Date();
+  var ty=String(today.getFullYear()), tm=String(today.getMonth()+1).padStart(2,'0'), td=String(today.getDate()).padStart(2,'0');
+  if(years.indexOf(ty)>-1) yEl.value=ty;
+  mEl.value=tm; dEl.value=td;
+
+  document.getElementById('dailyModal').style.display='block';
+  filterDailyData();
+}
+
+function filterDailyData(){
+  var dateMap=buildDateMap();
+  var monthNames=["जनवरी","फरवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"];
+  var selY=document.getElementById('dYear').value;
+  var selM=document.getElementById('dMonth').value;
+  var selD=document.getElementById('dDay').value;
+
+  var filtered=Object.keys(dateMap).sort().reverse().filter(function(k){
+    var p=k.split('-');
+    if(selY!=='all'&&p[0]!==selY) return false;
+    if(selM!=='all'&&p[1]!==selM) return false;
+    if(selD!=='all'&&p[2]!==selD) return false;
+    var d=dateMap[k];
+    return (d.mistyP.length+d.helperP.length+d.kuliP.length+d.mistyA.length+d.helperA.length+d.kuliA.length)>0;
+  });
+
+  function nameList(arr,color){
+    if(!arr||arr.length===0) return '<span style="color:#aaa;font-size:12px;">कोई नहीं</span>';
+    return arr.map(function(w){ return '<span style="display:inline-block;background:'+color+'22;color:'+color+';border:1px solid '+color+'44;border-radius:12px;padding:2px 8px;font-size:12px;margin:2px;">'+w.name+'</span>'; }).join('');
+  }
+
+  var html='';
+  if(filtered.length===0){
+    html='<p style="color:#999;text-align:center;padding:20px;">इस तारीख का कोई डेटा नहीं है।</p>';
+  } else {
+    filtered.forEach(function(dk){
+      var log=dateMap[dk];
+      var totalP=log.mistyP.length+log.helperP.length+log.kuliP.length;
+      var totalA=log.mistyA.length+log.helperA.length+log.kuliA.length;
+      var p=dk.split('-');
+      var niceDate=parseInt(p[2])+' '+monthNames[parseInt(p[1])-1]+' '+p[0];
+
+      html+='<div style="border:1px solid #e0e0e0;border-radius:12px;padding:14px;margin-bottom:14px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,0.07);">';
+      html+='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">';
+      html+='<b style="font-size:16px;color:#333;">📅 '+niceDate+'</b>';
+      html+='<span style="background:#6a1b9a;color:#fff;font-size:13px;font-weight:bold;padding:4px 10px;border-radius:20px;">👷 '+totalP+' हाजिर</span>';
+      html+='</div>';
+      html+='<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px;">';
+      html+='<div style="background:#e3f2fd;padding:8px;border-radius:8px;text-align:center;"><div style="font-size:11px;color:#1565c0;font-weight:bold;">🧱 मिस्त्री</div><b style="font-size:24px;color:#1565c0;">'+log.mistyP.length+'</b></div>';
+      html+='<div style="background:#e8f5e9;padding:8px;border-radius:8px;text-align:center;"><div style="font-size:11px;color:#2e7d32;font-weight:bold;">🪚 हेल्पर</div><b style="font-size:24px;color:#2e7d32;">'+log.helperP.length+'</b></div>';
+      html+='<div style="background:#fff8e1;padding:8px;border-radius:8px;text-align:center;"><div style="font-size:11px;color:#f57f17;font-weight:bold;">🧳 कुली</div><b style="font-size:24px;color:#f57f17;">'+log.kuliP.length+'</b></div>';
+      html+='</div>';
+      if(totalP>0){
+        html+='<div style="margin-bottom:8px;"><div style="font-size:12px;font-weight:bold;color:#2e7d32;margin-bottom:4px;">✅ हाजिर:</div><div style="line-height:2;">';
+        if(log.mistyP.length) html+='<span style="font-size:11px;color:#666;">मिस्त्री: </span>'+nameList(log.mistyP,'#1565c0')+'<br>';
+        if(log.helperP.length) html+='<span style="font-size:11px;color:#666;">हेल्पर: </span>'+nameList(log.helperP,'#2e7d32')+'<br>';
+        if(log.kuliP.length) html+='<span style="font-size:11px;color:#666;">कुली: </span>'+nameList(log.kuliP,'#f57f17');
+        html+='</div></div>';
+      }
+      if(totalA>0){
+        html+='<div><div style="font-size:12px;font-weight:bold;color:#c62828;margin-bottom:4px;">❌ गैरहाजिर ('+totalA+'):</div><div style="line-height:2;">';
+        if(log.mistyA.length) html+='<span style="font-size:11px;color:#666;">मिस्त्री: </span>'+nameList(log.mistyA,'#c62828')+'<br>';
+        if(log.helperA.length) html+='<span style="font-size:11px;color:#666;">हेल्पर: </span>'+nameList(log.helperA,'#c62828')+'<br>';
+        if(log.kuliA.length) html+='<span style="font-size:11px;color:#666;">कुली: </span>'+nameList(log.kuliA,'#c62828');
+        html+='</div></div>';
+      }
+      html+='</div>';
+    });
+  }
+  document.getElementById('dailyModalContent').innerHTML=html;
+}
+
+// ── Save & PDF ───────────────────────────────────────────────
+function saveData(){
+  var today=getTodayKey();
+  var todayDate=new Date().getDate();
+  var d=db[getKey()];
+  if(d){
+    function presentCount(list){ if(!list) return 0; return list.filter(function(w){return w.att&&w.att[todayDate]===true;}).length; }
+    dailyLogs[today]={misty:presentCount(d.misty),helper:presentCount(d.helper),kuli:presentCount(d.kuli),saved:new Date().getTime()};
+    saveDailyLogs();
+  }
+  var blob=new Blob([JSON.stringify({db:db,dailyLogs:dailyLogs},null,2)],{type:'application/json'});
+  var a=document.createElement('a'); var dt=new Date();
+  a.href=URL.createObjectURL(blob);
+  a.download='hajiri_backup_'+dt.getDate()+'-'+(dt.getMonth()+1)+'-'+dt.getFullYear()+'.json';
+  a.click();
+  setTimeout(function(){ generatePDF(); }, 600);
+}
+
+function loadData(event){
+  var file=event.target.files[0]; if(!file) return;
+  var reader=new FileReader();
+  reader.onload=function(e){
+    try{
+      var loaded=JSON.parse(e.target.result);
+      if(confirm('⚠️ पुराना data replace हो जाएगा! Sure?')){
+        var newDB={};
+        if(loaded.db){ newDB=loaded.db; dailyLogs=loaded.dailyLogs||{}; }
+        else { newDB=loaded; }
+        Object.keys(newDB).forEach(function(key){
+          ['misty','helper','kuli'].forEach(function(c){ if(newDB[key][c]) newDB[key][c].forEach(function(w){ if(!w.addedOn) w.addedOn=0; }); });
+        });
+        db=newDB; save(); saveDailyLogs(); render();
+        alert('✅ Data load हो गया!');
+      }
+    }catch(err){ alert('❌ गलत file है!'); }
+  };
+  reader.readAsText(file); event.target.value='';
+}
+
+function generatePDF(){
+  var monthNames=["जनवरी","फरवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"];
+  var totalDays=new Date(currentYear,currentMonth+1,0).getDate();
+  var data=db[getKey()];
+  if(!data){ alert('कोई data नहीं है!'); return; }
+  var monthName=monthNames[currentMonth]+' '+currentYear;
+
+  function buildSection(workers, catName, catRate, color, lightBg){
+    if(!workers||workers.length===0) return '';
+
+    // Per worker summary
+    var wSummary = workers.map(function(w){
+      var pDays = w.att ? w.att.filter(function(a){return a;}).length : 0;
+      var wRate = w.rate || catRate;
+      var diye  = w.cash ? w.cash.reduce(function(a,b){return a+b;},0) : 0;
+      var bane  = pDays * wRate;
+      return {pDays:pDays, bane:bane, diye:diye, baki:bane-diye};
+    });
+    var totP=0,totBane=0,totDiye=0;
+    wSummary.forEach(function(s){ totP+=s.pDays; totBane+=s.bane; totDiye+=s.diye; });
+    var totBaki=totBane-totDiye;
+
+    // Header: तारीख | Worker1 | Worker2 ...
+    var thS="border:1.5px solid rgba(255,255,255,0.4);padding:7px 8px;background:"+color+";color:#fff;font-size:12px;text-align:center;min-width:80px;";
+    var headerCells = "<th style='"+thS+"min-width:44px;'>तारीख</th>";
+    workers.forEach(function(w){
+      headerCells += "<th style='"+thS+"'>"+w.name+"</th>";
+    });
+
+    // Body: 1 row per date
+    var bodyRows='';
+    for(var d=1;d<=totalDays;d++){
+      var rowBg=d%2===0?lightBg:'#ffffff';
+      var row="<tr style='background:"+rowBg+";'>";
+      row+="<td style='border:1px solid #ccc;padding:5px 6px;text-align:center;font-weight:bold;font-size:12px;color:#444;background:#f5f5f5;'>"+d+"</td>";
+      workers.forEach(function(w){
+        var isP=w.att&&w.att[d]===true;
+        var cash=w.cash&&w.cash[d]?w.cash[d]:0;
+        var cellBg,cellContent;
+        if(isP&&cash>0){
+          cellBg='#fff9c4';
+          cellContent="<div style='font-weight:bold;color:#1b5e20;font-size:12px;'>P</div><div style='font-size:10px;color:#e65100;font-weight:bold;'>₹"+cash+"</div>";
+        } else if(isP){
+          cellBg='#c8e6c9';
+          cellContent="<div style='font-weight:bold;color:#1b5e20;font-size:12px;'>P</div>";
+        } else if(cash>0){
+          cellBg='#fff3e0';
+          cellContent="<div style='font-size:11px;color:#e65100;font-weight:bold;'>₹"+cash+"</div>";
+        } else {
+          cellBg='#ffebee';
+          cellContent="<div style='color:#ccc;font-size:12px;'>-</div>";
+        }
+        row+="<td style='border:1px solid #ddd;padding:4px 2px;text-align:center;background:"+cellBg+";line-height:1.4;'>"+cellContent+"</td>";
+      });
+      row+="</tr>";
+      bodyRows+=row;
+    }
+
+    // Summary footer per worker
+    var footRow="<tr style='background:#eeeeee;border-top:2.5px solid "+color+";'>";
+    footRow+="<td style='border:1px solid #bbb;padding:6px;text-align:center;font-weight:bold;font-size:11px;color:#333;background:#e0e0e0;'>कुल<br>("+workers.length+" बंदे)</td>";
+    wSummary.forEach(function(s){
+      footRow+="<td style='border:1px solid #bbb;padding:5px 4px;text-align:center;background:#fafafa;'>"
+        +"<div style='font-size:11px;color:#1565c0;font-weight:bold;'>हाजिरी: "+s.pDays+"</div>"
+        +"<div style='font-size:11px;color:#2e7d32;font-weight:bold;'>बने: ₹"+s.bane+"</div>"
+        +"<div style='font-size:11px;color:#e65100;'>दिए: ₹"+s.diye+"</div>"
+        +"<div style='font-size:11px;font-weight:bold;color:"+(s.baki>=0?'#1b5e20':'#b71c1c')+";'>बाकी: ₹"+s.baki+"</div>"
+        +"</td>";
+    });
+    footRow+="</tr>";
+
+    // Grand total bar
+    var grandBar="<div style='display:flex;border:2px solid "+color+";border-top:none;border-radius:0 0 8px 8px;overflow:hidden;'>"
+      +"<div style='flex:1;padding:8px;text-align:center;background:#e3f2fd;border-right:1px solid #ddd;'><div style='font-size:10px;color:#666;'>📋 कुल हाजिरी</div><div style='font-size:16px;font-weight:bold;color:#1565c0;'>"+totP+"</div></div>"
+      +"<div style='flex:1;padding:8px;text-align:center;background:#e8f5e9;border-right:1px solid #ddd;'><div style='font-size:10px;color:#666;'>💰 पैसे बने</div><div style='font-size:16px;font-weight:bold;color:#2e7d32;'>₹"+totBane+"</div></div>"
+      +"<div style='flex:1;padding:8px;text-align:center;background:#fff3e0;border-right:1px solid #ddd;'><div style='font-size:10px;color:#666;'>💸 दिए गए</div><div style='font-size:16px;font-weight:bold;color:#e65100;'>₹"+totDiye+"</div></div>"
+      +"<div style='flex:1;padding:8px;text-align:center;background:"+(totBaki>=0?'#e8f5e9':'#fce4ec')+";'><div style='font-size:10px;color:#666;'>"+(totBaki>=0?'✅ बाकी':'⚠️ उधार')+"</div><div style='font-size:16px;font-weight:bold;color:"+(totBaki>=0?'#1b5e20':'#b71c1c')+";'>₹"+Math.abs(totBaki)+"</div></div>"
+      +"</div>";
+
+    return "<div style='margin-bottom:32px;'>"
+      +"<div style='background:"+color+";color:white;padding:10px 16px;font-size:15px;font-weight:bold;border-radius:8px 8px 0 0;letter-spacing:0.5px;'>"+catName+"&emsp;|&emsp;दर: ₹"+catRate+"/दिन&emsp;|&emsp;कुल बंदे: "+workers.length+"</div>"
+      +"<div style='overflow-x:auto;border:2px solid "+color+";border-top:none;border-bottom:none;'>"
+      +"<table style='border-collapse:collapse;width:100%;'>"
+      +"<thead><tr>"+headerCells+"</tr></thead>"
+      +"<tbody>"+bodyRows+footRow+"</tbody>"
+      +"</table></div>"
+      +grandBar+"</div>";
+  }
+
+  // Grand total
+  function gT(list,r){ return list?list.reduce(function(s,w){var wr=w.rate||r;return s+(w.att?w.att.filter(function(a){return a;}).length:0)*wr;},0):0; }
+  function gD(list){ return list?list.reduce(function(s,w){return s+(w.cash?w.cash.reduce(function(a,b){return a+b;},0):0);},0):0; }
+  var gBane = gT(data.misty,catRates.misty)+gT(data.helper,catRates.helper)+gT(data.kuli,catRates.kuli);
+  var gDiye = gD(data.misty)+gD(data.helper)+gD(data.kuli);
+  var gBaki = gBane-gDiye;
+  var totalW = (data.misty?data.misty.length:0)+(data.helper?data.helper.length:0)+(data.kuli?data.kuli.length:0);
+
+  var summary = "<div style='display:flex;gap:10px;margin-bottom:24px;flex-wrap:wrap;'>"
+    +"<div style='flex:1;min-width:90px;background:#1a73e8;color:#fff;border-radius:10px;padding:12px;text-align:center;'><div style='font-size:11px;opacity:0.9;'>👷 कुल बंदे</div><div style='font-size:30px;font-weight:bold;'>"+totalW+"</div></div>"
+    +"<div style='flex:1;min-width:90px;background:#2e7d32;color:#fff;border-radius:10px;padding:12px;text-align:center;'><div style='font-size:11px;opacity:0.9;'>💰 पैसे बने</div><div style='font-size:30px;font-weight:bold;'>₹"+gBane+"</div></div>"
+    +"<div style='flex:1;min-width:90px;background:#e65100;color:#fff;border-radius:10px;padding:12px;text-align:center;'><div style='font-size:11px;opacity:0.9;'>💸 दिए गए</div><div style='font-size:30px;font-weight:bold;'>₹"+gDiye+"</div></div>"
+    +"<div style='flex:1;min-width:90px;background:"+(gBaki>=0?'#1b5e20':'#b71c1c')+";color:#fff;border-radius:10px;padding:12px;text-align:center;'><div style='font-size:11px;opacity:0.9;'>"+(gBaki>=0?'✅ बाकी':'⚠️ उधार')+"</div><div style='font-size:30px;font-weight:bold;'>₹"+Math.abs(gBaki)+"</div></div>"
+    +"</div>";
+
+  var printTag = '<scr'+'ipt>window.onload=function(){window.print();}<'+'/scri'+'pt>';
+
+  var fullHTML = '<!DOCTYPE html><html><head><meta charset="UTF-8">'
+    +'<title>हाजिरी रिपोर्ट - '+monthName+'</title>'
+    +'<style>'
+    +'body{font-family:Arial,sans-serif;padding:20px;background:#f0f2f5;margin:0;}'
+    +'@media print{'
+    +'  body{background:#fff;padding:8px;}'
+    +'  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;}'
+    +'  div{page-break-inside:avoid;}'
+    +'}'
+    +'</style>'
+    +'</head><body>'
+    +'<div style="max-width:1600px;margin:auto;">'
+
+    // Title
+    +'<div style="text-align:center;margin-bottom:20px;padding:16px;background:#fff;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.1);">'
+    +'<h1 style="color:#1a73e8;margin:0 0 4px;font-size:22px;">👷 हाजिरी रजिस्टर PRO</h1>'
+    +'<h2 style="color:#333;margin:0 0 4px;font-size:18px;">📅 '+monthName+'</h2>'
+    +'<p style="color:#888;font-size:12px;margin:0;">'+new Date().toLocaleDateString('hi-IN',{day:'numeric',month:'long',year:'numeric'})+'</p>'
+    +'</div>'
+
+    +summary
+    +buildSection(data.misty,  '🧱 मिस्त्री', catRates.misty,  '#1565c0', '#f3f8ff')
+    +buildSection(data.helper, '🪚 हेल्पर',   catRates.helper, '#2e7d32', '#f3fff5')
+    +buildSection(data.kuli,   '🧳 कुली',     catRates.kuli,   '#e65100', '#fff8f3')
+
+    +'</div>'+printTag+'</body></html>';
+
+  var win=window.open('','_blank');
+  if(win){ win.document.write(fullHTML); win.document.close(); }
+  else { alert('⚠️ Popup blocked!\nBrowser settings mein popup allow karein.'); }
+}
+
+
+// ── Render ───────────────────────────────────────────────────
+function render(){
+  ensureStructure();
+  var area=document.getElementById('displayArea'); area.innerHTML='';
+  var workers=db[getKey()][cat];
+  var totalDays=new Date(currentYear,currentMonth+1,0).getDate();
+  var now=new Date().getTime();
+
+  workers.forEach(function(w,wIdx){
+    var wRate = w.rate||catRates[cat];
+    var res=calcWorker(w,wRate);
+    var isNew24=w.addedOn&&(now-w.addedOn)<86400000;
+    var badgeHTML='';
+    if(isNew24){
+      var hoursLeft=Math.ceil((86400000-(now-w.addedOn))/3600000);
+      badgeHTML='<span class="worker-header-badge new24">🆕 '+hoursLeft+'घं</span>';
+    } else if(w.monthLockedOn){
+      var daysLeft=Math.max(0,90-Math.floor((now-w.monthLockedOn)/86400000));
+      if(daysLeft>0) badgeHTML='<span class="worker-header-badge">🔒 '+daysLeft+'दिन</span>';
+    }
+    var grid='';
+    for(var i=1;i<=totalDays;i++){
+      var isL=i<=w.lastLockedDay;
+      grid+='<div class="day-item"><span style="font-size:10px;">'+i+(isL?'🔒':'')+'</span>'
+        +'<button class="att-btn '+(w.att[i]?'p':'a')+'" '+(isL?'disabled':'')+' onclick="toggleAtt('+wIdx+','+i+',this)">'+(w.att[i]?'P':'A')+'</button>'
+        +'<input type="number" class="cash-input" '+(isL?'disabled':'')+' value="'+(w.cash[i]||'')+'" oninput="updateCash('+wIdx+','+i+',this.value)"></div>';
+    }
+    area.innerHTML+=
+      '<div class="worker-card">'
+      +'<div class="worker-header" onclick="toggleWorkerBody('+wIdx+')">'
+      +'<span class="worker-header-name">👷 '+w.name+'</span>'
+      +badgeHTML
+      +'<span class="worker-header-arrow" id="warrow-'+wIdx+'">▼</span>'
+      +'</div>'
+      +'<div class="worker-body" id="wbody-'+wIdx+'">'
+      +'<div class="stat-grid">'
+      +'<div class="stat-box hajari">हाजिरी<b class="p-count">'+res.pDays+' दिन</b></div>'
+      +'<div class="stat-box bane">पैसे बने<b class="bane-count">₹'+res.banePaise+'</b></div>'
+      +'<div class="stat-box diye">दिए / Advance<b class="diye-count">₹'+res.diyePaise+'</b></div>'
+      +'<div class="stat-box baki '+(res.baki>=0?'positive':'')+'">अभी बाकी<b class="bal-count">₹'+res.baki+'</b></div>'
+      +'</div>'
+      +'<details><summary>हिसाब / Lock ▼</summary>'
+      +'<div class="grid-days">'+grid+'</div>'
+      +'<button class="lock-range-btn" onclick="lockRange('+wIdx+')">🔒 एंट्री लॉक करें</button>'
+      +'<button class="del-month-btn" onclick="deleteMonth('+wIdx+')">🗑️ '+(isNew24?'❌ हटाएं (24घं)':'महीना मिटाएं')+'</button>'
+      +'</details>'
+      +'</div></div>';
+  });
+}
+
+// ── Init ─────────────────────────────────────────────────────
+initDateSelectors();
+render();
+</script>
+</body>
+</html>
